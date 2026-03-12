@@ -1,0 +1,49 @@
+### Signup (créer un utilisateur)
+POST http://localhost:3000/auth/signup
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "123456"
+}
+
+### Login (obtenir le token)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "123456"
+}
+
+### Créer un livre (besoin du token obtenu)
+POST http://localhost:3000/books
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "title": "Le Petit Prince",
+  "author": "Antoine de Saint-Exupéry",
+  "publishedYear": 1943
+}
+
+### Lire tous les livres
+GET http://localhost:3000/books
+Authorization: Bearer {{TOKEN}}
+
+### Lire un livre par ID
+GET http://localhost:3000/books/ID_DU_LIVRE
+Authorization: Bearer {{TOKEN}}
+
+### Mettre à jour un livre
+PUT http://localhost:3000/books/ID_DU_LIVRE
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "title": "Le Petit Prince (Edition 2)"
+}
+
+### Supprimer un livre
+DELETE http://localhost:3000/books/ID_DU_LIVRE
+Authorization: Bearer {{TOKEN}}
